@@ -1,0 +1,26 @@
+<h2>Liste des Jardins Oumaima</h2>
+
+<a routerLink="/add">➕ Add Jardin</a>
+
+<table border="1" width="100%">
+  <tr>
+    <th>ID</th>
+    <th>Adresse</th>
+    <th>Surface</th>
+    <th>Date</th>
+    <th>Statut</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let j of jardins">
+    <td>{{ j.id }}</td>
+    <td>{{ j.adresse }}</td>
+    <td>{{ j.surface }}</td>
+    <td>{{ j.dateEntretien | date }}</td>
+    <td>{{ j.statut ? 'Actif' : 'Inactif' }}</td>
+    <td>
+      <button (click)="delete(j.id)">Delete</button>
+      <a [routerLink]="['/update', j.id]">Update</a>
+    </td>
+  </tr>
+</table>

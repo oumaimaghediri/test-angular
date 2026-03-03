@@ -1,0 +1,58 @@
+<h2>{{ id ? 'Update Jardin' : 'Add Jardin' }}</h2>
+
+<form (ngSubmit)="save()">
+
+  <!-- ID -->
+  <div>
+    <input
+      [(ngModel)]="jardin.id"
+      name="id"
+      placeholder="ID"
+      required>
+  </div>
+
+  <!-- Adresse -->
+  <div>
+    <input
+      [(ngModel)]="jardin.adresse"
+      name="adresse"
+      placeholder="Adresse (min 5 caractères)"
+      required
+      minlength="5">
+  </div>
+
+  <!-- Surface -->
+  <div>
+    <input
+      [(ngModel)]="jardin.surface"
+      name="surface"
+      type="number"
+      placeholder="Surface (min 50)"
+      required
+      min="50">
+  </div>
+
+  <!-- Date entretien -->
+  <div>
+    <input
+      [(ngModel)]="jardin.dateEntretien"
+      name="dateEntretien"
+      type="date"
+      required>
+  </div>
+
+  <!-- Statut -->
+  <div>
+    <label>
+      <input
+        type="checkbox"
+        [(ngModel)]="jardin.statut"
+        name="statut">
+      Jardin actif
+    </label>
+  </div>
+
+  <button type="submit">Save</button>
+  <a routerLink="/">Cancel</a>
+
+</form>
